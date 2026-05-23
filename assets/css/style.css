@@ -27,7 +27,7 @@ body {
 }
 
 main {
-    padding-top: 95px;
+    padding-top: 88px;
 }
 
 /* Typography */
@@ -1090,11 +1090,16 @@ p {
 }
 
 .workshop-table tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: var(--primary-neon) !important;
 }
 
 .workshop-table tbody tr:hover td {
-    color: #fff;
+    color: #000 !important;
+}
+
+.workshop-table tbody tr:hover .status-badge {
+    background-color: #000 !important;
+    color: var(--primary-neon) !important;
 }
 
 /* Remove bottom border from last row so it doesn't leak out of the card */
@@ -1142,4 +1147,14 @@ p {
     .workshop-table td:last-child {
         padding-right: 1.5rem;
     }
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+* {
+    box-sizing: border-box;
 }
