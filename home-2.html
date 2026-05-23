@@ -15,6 +15,114 @@
     <link rel="stylesheet" href="assets/css/footers.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .texture-bg {
+            background-image: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85)), url('assets/images/bg-texture-2.png') !important;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .elite-img-container {
+            height: 220px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: transparent;
+            border-radius: 35px;
+            padding: 0;
+            transition: var(--transition-smooth);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+        }
+        .elite-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 33px;
+            transition: var(--transition-smooth);
+        }
+        .card-urban:hover .elite-img-container {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(255, 49, 49, 0.3);
+        }
+        .card-urban:hover .elite-img-container img {
+            transform: scale(1.05);
+        }
+        /* Heading Glow Style */
+        .text-shadow-glow {
+            color: #ffffff !important;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Live Street Feed Grid Enhancements */
+        @media (min-width: 768px) {
+            .live-feed-left-wrapper {
+                height: 500px;
+                width: 100%;
+            }
+            .live-feed-left-wrapper img {
+                object-fit: cover;
+            }
+            .live-feed-right-container {
+                height: 500px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .live-feed-right-item {
+                height: 242px; /* 500px total height - 16px gap = 484px / 2 = 242px */
+                width: 100%;
+            }
+        }
+        @media (max-width: 767px) {
+            .live-feed-left-wrapper {
+                height: 350px;
+                width: 100%;
+                margin-bottom: 16px;
+            }
+            .live-feed-right-item {
+                height: 220px;
+                width: 100%;
+                margin-bottom: 16px;
+            }
+        }
+        .live-feed-img {
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        .live-feed-left-wrapper:hover .live-feed-img,
+        .live-feed-right-item:hover img {
+            transform: scale(1.03);
+        }
+        .live-feed-left-wrapper, .live-feed-right-item {
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        /* Tutorial Images Flush Layout */
+        .tutorial-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 220px;
+            transition: var(--transition-smooth);
+            transform: scale(1.12); /* Zooms in slightly to crop out the built-in white margins in the source assets */
+        }
+        @media (min-width: 576px) {
+            .tutorial-img {
+                border-radius: 48px 0 0 48px;
+            }
+        }
+        @media (max-width: 575px) {
+            .tutorial-img {
+                border-radius: 48px 48px 0 0;
+                min-height: 180px;
+            }
+        }
+        .card-urban:hover .tutorial-img {
+            transform: scale(1.18);
+        }
+    </style>
 </head>
 
 <body class="texture-bg">
@@ -136,32 +244,47 @@
                 </div>
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-3">
-                        <div class="card-urban p-3 text-center h-100">
-                            <img src="assets/images/tutorial-control.png" class="img-fluid rounded mb-3" alt="Pro Cans">
-                            <h4>PRO CANS</h4>
-                            <p class="small text-muted">High-pressure control.</p>
+                        <div class="card-urban p-0 text-center h-100">
+                            <div class="elite-img-container mb-3" style="border-radius: 48px 48px 0 0; border: none; height: 220px;">
+                                <img src="assets/images/can-gear.png" alt="Pro Cans">
+                            </div>
+                            <div class="p-3 pt-0">
+                                <h4>PRO CANS</h4>
+                                <p class="small text-muted mb-0">High-pressure control.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-3">
-                        <div class="card-urban p-3 text-center h-100">
-                            <img src="assets/images/chrome-hero.png" class="img-fluid rounded mb-3"
-                                alt="Chrome markers">
-                            <h4>CHROME</h4>
-                            <p class="small text-muted">Mirror finish ink.</p>
+                        <div class="card-urban p-0 text-center h-100">
+                            <div class="elite-img-container mb-3" style="border-radius: 48px 48px 0 0; border: none; height: 220px;">
+                                <img src="assets/images/chrome-gear.png" alt="Chrome markers">
+                            </div>
+                            <div class="p-3 pt-0">
+                                <h4>CHROME</h4>
+                                <p class="small text-muted mb-0">Mirror finish ink.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-3">
-                        <div class="card-urban p-3 text-center h-100">
-                            <img src="assets/images/caps-cat.png" class="img-fluid rounded mb-3" alt="Fat Caps">
-                            <h4>FAT CAPS</h4>
-                            <p class="small text-muted">Wide flare output.</p>
+                        <div class="card-urban p-0 text-center h-100">
+                            <div class="elite-img-container mb-3" style="border-radius: 48px 48px 0 0; border: none; height: 220px;">
+                                <img src="assets/images/caps-gear.png" alt="Fat Caps">
+                            </div>
+                            <div class="p-3 pt-0">
+                                <h4>FAT CAPS</h4>
+                                <p class="small text-muted mb-0">Wide flare output.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="col-12 col-md-6 col-lg-3">
-                        <div class="card-urban p-3 text-center h-100">
-                            <img src="assets/images/markers-cat.png" class="img-fluid rounded mb-3" alt="Sketchbooks">
-                            <h4>BLACKBOOKS</h4>
-                            <p class="small text-muted">Heavyweight paper.</p>
+                        <div class="card-urban p-0 text-center h-100">
+                            <div class="elite-img-container mb-3" style="border-radius: 48px 48px 0 0; border: none; height: 220px;">
+                                <img src="assets/images/markers-gear.png" alt="Sketchbooks">
+                            </div>
+                            <div class="p-3 pt-0">
+                                <h4>BLACKBOOKS</h4>
+                                <p class="small text-muted mb-0">Heavyweight paper.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -209,19 +332,20 @@
         <!-- Section 5: Live Street Feed -->
         <section class="section-padding">
             <div class="container">
-                <h2 class="text-center mb-5">LIVE <span class="text-neon-primary">STREET</span> FEED</h2>
-                <div class="row g-3">
+                <h2 class="text-center mb-5 text-white text-shadow-glow">LIVE <span class="text-neon-primary">STREET</span> FEED</h2>
+                <div class="row g-3 align-items-stretch">
                     <div class="col-md-8">
-                        <img src="assets/images/wall-1.png"
-                            class="img-fluid rounded w-100 h-100 object-fit-cover border-neon" alt="Main Mural">
+                        <div class="live-feed-left-wrapper rounded border-neon overflow-hidden">
+                            <img src="assets/images/wall-1.png" class="live-feed-img w-100 h-100" alt="Main Mural">
+                        </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="row g-3">
-                            <div class="col-12">
-                                <img src="assets/images/wall-2.png" class="img-fluid rounded border-neon" alt="Feed 1">
+                        <div class="live-feed-right-container">
+                            <div class="live-feed-right-item rounded border-neon overflow-hidden mb-3">
+                                <img src="assets/images/wall-2.png" class="w-100 h-100 object-fit-cover" alt="Feed 1">
                             </div>
-                            <div class="col-12">
-                                <img src="assets/images/wall-3.png" class="img-fluid rounded border-neon" alt="Feed 2">
+                            <div class="live-feed-right-item rounded border-neon overflow-hidden">
+                                <img src="assets/images/wall-3.png" class="w-100 h-100 object-fit-cover" alt="Feed 2">
                             </div>
                         </div>
                     </div>
@@ -237,17 +361,17 @@
             <div class="container">
                 <div class="row justify-content-center text-center mb-5">
                     <div class="col-lg-7">
-                        <h2 class="display-5 fw-bold">LEARN THE <span class="text-neon-secondary">CRAFT</span></h2>
-                        <p class="text-muted">Master the techniques that separate the toys from the kings.</p>
+                        <h2 class="display-5 fw-bold text-white text-shadow-glow">LEARN THE <span class="text-neon-secondary">CRAFT</span></h2>
+                        <p class="text-white-50">Master the techniques that separate the toys from the kings.</p>
                     </div>
                 </div>
                 <div class="row g-4">
                     <div class="col-md-6">
                         <div class="card-urban overflow-hidden">
                             <div class="row g-0">
-                                <div class="col-sm-5">
+                                <div class="col-sm-5 p-0 overflow-hidden">
                                     <img src="assets/images/tutorial-control.png"
-                                        class="img-fluid h-100 object-fit-cover" alt="Technique">
+                                        class="tutorial-img" alt="Technique">
                                 </div>
                                 <div
                                     class="col-sm-7 p-4 text-center text-sm-start d-flex flex-column align-items-center align-items-sm-start">
@@ -263,9 +387,9 @@
                     <div class="col-md-6">
                         <div class="card-urban overflow-hidden">
                             <div class="row g-0">
-                                <div class="col-sm-5">
+                                <div class="col-sm-5 p-0 overflow-hidden">
                                     <img src="assets/images/tutorial-letters.png"
-                                        class="img-fluid h-100 object-fit-cover" alt="Technique">
+                                        class="tutorial-img" alt="Technique">
                                 </div>
                                 <div
                                     class="col-sm-7 p-4 text-center text-sm-start d-flex flex-column align-items-center align-items-sm-start">
@@ -287,7 +411,7 @@
         <section class="section-padding bg-black">
             <div class="container">
                 <div class="card-urban p-5 text-center"
-                    style="background: linear-gradient(45deg, rgba(57, 255, 20, 0.1), rgba(0, 0, 0, 0.9)); border: 1px solid var(--primary-neon);">
+                    style="background: linear-gradient(135deg, rgba(35, 35, 35, 0.9), rgba(15, 15, 15, 0.98)); border: 1px solid var(--primary-neon); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
                     <h2 class="display-4 fw-bold mb-3 text-white">JOIN THE <span
                             class="text-neon-primary">UNDERGROUND</span></h2>
                     <p class="lead mb-4 text-white-50">Get early access to drops, exclusive artist interviews, and 10%

@@ -6,8 +6,8 @@ header {
     top: 0;
     width: 100%;
     z-index: 1000;
-    background: var(--bg-dark);
-    padding: 1rem 0;
+    background: rgba(10, 10, 10, 0.95);
+    padding: 1.25rem 0;
     border-bottom: 1px solid rgba(128, 128, 128, 0.1);
     transition: var(--transition-smooth);
     backdrop-filter: blur(15px);
@@ -16,6 +16,20 @@ header {
 [data-theme="light"] header {
     background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Scrolled Header State - Premium Aesthetic */
+header.header-scrolled {
+    padding: 0.75rem 0;
+    background: rgba(10, 10, 10, 0.85);
+    border-bottom: 1px solid var(--primary-neon);
+    box-shadow: 0 4px 20px rgba(255, 49, 49, 0.15);
+}
+
+[data-theme="light"] header.header-scrolled {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid var(--primary-neon);
+    box-shadow: 0 4px 20px rgba(255, 49, 49, 0.1);
 }
 
 /* Navigation Layout */

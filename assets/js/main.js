@@ -99,11 +99,20 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTopBtn.title = 'Back to Top';
     document.body.appendChild(backToTopBtn);
 
+    const header = document.querySelector('header');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 300) {
             backToTopBtn.classList.add('show');
         } else {
             backToTopBtn.classList.remove('show');
+        }
+
+        if (header) {
+            if (window.scrollY > 20) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
         }
     });
 

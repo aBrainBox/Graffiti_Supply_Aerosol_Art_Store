@@ -13,6 +13,10 @@
     --text-white: #FFFFFF;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-dark);
     color: var(--text-main);
@@ -23,7 +27,7 @@ body {
 }
 
 main {
-    padding-top: 70px;
+    padding-top: 95px;
 }
 
 /* Typography */
@@ -95,6 +99,11 @@ p {
     text-decoration: none;
     height: 50px;
     /* Consistent height */
+}
+
+.hero-btn {
+    min-width: 200px;
+    width: auto;
 }
 
 .brand-item {
@@ -463,6 +472,33 @@ p {
     overflow: hidden;
 }
 
+/* Force hero section buttons to stay high-contrast & premium in both light and dark modes */
+.hero-section .btn-primary-neon {
+    background-color: var(--primary-neon) !important;
+    color: #000000 !important;
+    border-color: transparent !important;
+}
+
+.hero-section .btn-primary-neon:hover {
+    background-color: transparent !important;
+    color: var(--primary-neon) !important;
+    border-color: var(--primary-neon) !important;
+    box-shadow: 0 0 15px var(--primary-neon) !important;
+}
+
+.hero-section .btn-outline {
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.hero-section .btn-outline:hover {
+    border-color: var(--primary-neon) !important;
+    color: var(--primary-neon) !important;
+    background-color: rgba(255, 49, 49, 0.05) !important;
+    box-shadow: 0 0 15px rgba(255, 49, 49, 0.3) !important;
+}
+
 .hero-section::before {
     content: '';
     position: absolute;
@@ -616,8 +652,8 @@ p {
 }
 
 [data-theme="light"] .form-control-urban {
-    background: #f8f9fa !important;
-    border: 1px solid #ddd !important;
+    background: #f0f0f0 !important;
+    border: 1px solid #ced4da !important;
     color: #1A1A1A !important;
 }
 
@@ -838,7 +874,33 @@ p {
     font-weight: 700;
     transition: var(--transition-smooth);
     display: inline-block;
-    /* Helps with some transitions */
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.auth-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: var(--transition-smooth);
+}
+
+.auth-link:hover::after {
+    width: 100%;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .auth-footer {
+    border-top-color: rgba(0, 0, 0, 0.05);
 }
 
 /* RTL Adjustments for Auth Controls */
@@ -963,4 +1025,121 @@ p {
     color: var(--primary-neon);
     padding-left: 5px;
     border-bottom-color: var(--primary-neon);
+}
+
+/* --- Live Workshop Table Enhancements --- */
+.workshop-card {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    border: 1px solid #333;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 49, 49, 0.15);
+    transition: var(--transition-smooth);
+}
+
+.workshop-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 20px rgba(255, 49, 49, 0.4), 0 10px 40px rgba(255, 49, 49, 0.2);
+}
+
+.workshop-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--text-main);
+    border-collapse: collapse;
+    background: transparent !important;
+}
+
+.workshop-table th,
+.workshop-table td {
+    padding: 1.25rem 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: var(--transition-smooth);
+}
+
+/* Header styling */
+.workshop-table thead th {
+    background-color: rgba(0, 0, 0, 0.35);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    border-bottom: 2px solid rgba(255, 49, 49, 0.3);
+}
+
+/* Fit edges beautifully by adding extra padding to first and last columns */
+.workshop-table th:first-child,
+.workshop-table td:first-child {
+    padding-left: 3rem;
+}
+
+.workshop-table th:last-child,
+.workshop-table td:last-child {
+    padding-right: 3rem;
+}
+
+/* Zebra striping or subtle row hover */
+.workshop-table tbody tr {
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+.workshop-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.workshop-table tbody tr:hover td {
+    color: #fff;
+}
+
+/* Remove bottom border from last row so it doesn't leak out of the card */
+.workshop-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badge styling */
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.status-badge.open {
+    background-color: rgba(25, 135, 84, 0.15);
+    color: #198754 !important;
+    border: 1px solid rgba(25, 135, 84, 0.3);
+}
+
+.status-badge.full {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545 !important;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .workshop-table th,
+    .workshop-table td {
+        padding: 1rem 1rem;
+    }
+    
+    .workshop-table th:first-child,
+    .workshop-table td:first-child {
+        padding-left: 1.5rem;
+    }
+
+    .workshop-table th:last-child,
+    .workshop-table td:last-child {
+        padding-right: 1.5rem;
+    }
 }
